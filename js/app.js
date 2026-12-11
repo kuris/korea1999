@@ -78,66 +78,55 @@
     revealFinished = false;
     choicesEl.classList.add('hidden');
 
+    var pIdx = 0;
+    var charIdx = 0;
+    var activeP = document.createElement('p');
     if (textFx === 'typewriter') {
-      var pIdx = 0;
-      var charIdx = 0;
-      var activeP = document.createElement('p');
       activeP.className = 'typewriter-cursor';
-      narrBox.appendChild(activeP);
+    } else {
+      audio.playSfx('smoke', 0.65);
+    }
+    narrBox.appendChild(activeP);
 
-      var iv = setInterval(function () {
-        if (pIdx >= paras.length) {
-          clearInterval(iv);
-          activeP.classList.remove('typewriter-cursor');
-          revealFinished = true;
-          choicesEl.classList.remove('hidden');
-          choicesEl.classList.add('choices-fade-in');
-          return;
-        }
-        var line = paras[pIdx];
-        if (charIdx < line.length) {
-          var ch = line.charAt(charIdx);
+    var stepMs = textFx === 'typewriter' ? 24 : 28;
+    var iv = setInterval(function () {
+      if (pIdx >= paras.length) {
+        clearInterval(iv);
+        activeP.classList.remove('typewriter-cursor');
+        revealFinished = true;
+        choicesEl.classList.remove('hidden');
+        choicesEl.classList.add('choices-fade-in');
+        return;
+      }
+      var line = paras[pIdx];
+      if (charIdx < line.length) {
+        var ch = line.charAt(charIdx);
+        if (textFx === 'typewriter') {
           activeP.textContent += ch;
           if (ch !== ' ') audio.playSfx('type', 0.65);
-          charIdx++;
         } else {
-          activeP.classList.remove('typewriter-cursor');
-          pIdx++;
-          charIdx = 0;
-          if (pIdx < paras.length) {
-            activeP = document.createElement('p');
+          var span = document.createElement('span');
+          span.className = textFx === 'dust' ? 'char-dust' : 'char-smoke';
+          span.textContent = ch;
+          activeP.appendChild(span);
+        }
+        charIdx++;
+      } else {
+        activeP.classList.remove('typewriter-cursor');
+        pIdx++;
+        charIdx = 0;
+        if (pIdx < paras.length) {
+          activeP = document.createElement('p');
+          if (textFx === 'typewriter') {
             activeP.className = 'typewriter-cursor';
-            narrBox.appendChild(activeP);
+          } else {
+            audio.playSfx('smoke', 0.55);
           }
+          narrBox.appendChild(activeP);
         }
-      }, 24);
-      revealTimers.push(iv);
-      return;
-    }
-
-    // 'smoke' or 'dust': line-by-line sequential reveal so eye follows along
-    var cls = textFx === 'dust' ? 'reveal-dust' : 'reveal-smoke';
-    var delayMs = 0;
-    paras.forEach(function (para, idx) {
-      var stepDelay = delayMs;
-      var timer = setTimeout(function () {
-        var p = document.createElement('p');
-        p.className = cls;
-        p.textContent = para;
-        narrBox.appendChild(p);
-        audio.playSfx('smoke', 0.75);
-        if (idx === paras.length - 1) {
-          var endTimer = setTimeout(function () {
-            revealFinished = true;
-            choicesEl.classList.remove('hidden');
-            choicesEl.classList.add('choices-fade-in');
-          }, 550);
-          revealTimers.push(endTimer);
-        }
-      }, stepDelay);
-      revealTimers.push(timer);
-      delayMs += Math.min(1800, Math.max(700, para.length * 18));
-    });
+      }
+    }, stepMs);
+    revealTimers.push(iv);
   }
 
   function render() {

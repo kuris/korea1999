@@ -277,62 +277,49 @@ body {
 
 .narrative-box p { margin: 0; }
 
-/* 1. Smoke-to-Text (연기) */
-.reveal-smoke {
-  opacity: 0;
-  filter: blur(8px);
-  transform: translateY(10px) scale(0.99);
-  letter-spacing: 0.06em;
-  animation: smokeResolve 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* 1. Smoke-to-Text character-by-character (연기) */
+.char-smoke {
+  display: inline-block;
+  white-space: pre-wrap;
+  animation: charSmokeResolve 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes smokeResolve {
+@keyframes charSmokeResolve {
   0% {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateY(10px) scale(0.99);
-    letter-spacing: 0.06em;
+    filter: blur(6px);
+    transform: translateY(5px) scale(1.12);
   }
-  45% {
-    opacity: 0.65;
-    filter: blur(3px);
-    transform: translateY(3px) scale(1);
-    letter-spacing: 0.02em;
+  50% {
+    opacity: 0.72;
+    filter: blur(2px);
+    transform: translateY(1px) scale(1.03);
   }
   100% {
     opacity: 1;
     filter: blur(0);
     transform: translateY(0) scale(1);
-    letter-spacing: 0;
   }
 }
 
-/* 2. Dust-to-Text (먼지) */
-.reveal-dust {
-  opacity: 0;
-  filter: blur(3px) contrast(1.4);
-  transform: translateX(-6px);
-  text-shadow: 4px -3px 6px rgba(140, 120, 95, 0.55), -4px 2px 5px rgba(140, 120, 95, 0.45);
-  animation: dustSettle 0.85s ease-out forwards;
+/* 2. Dust-to-Text character-by-character (먼지) */
+.char-dust {
+  display: inline-block;
+  white-space: pre-wrap;
+  animation: charDustSettle 0.45s ease-out forwards;
 }
 
-@keyframes dustSettle {
+@keyframes charDustSettle {
   0% {
     opacity: 0;
-    filter: blur(3px) contrast(1.4);
-    transform: translateX(-6px);
-    text-shadow: 6px -4px 8px rgba(140, 120, 95, 0.65), -6px 3px 6px rgba(140, 120, 95, 0.55);
-  }
-  60% {
-    opacity: 0.85;
-    filter: blur(0.8px) contrast(1.1);
-    transform: translateX(0);
-    text-shadow: 1px -1px 2px rgba(140, 120, 95, 0.25);
+    filter: blur(2.5px);
+    transform: translate(-3px, -2px);
+    text-shadow: 3px -2px 5px rgba(140, 120, 95, 0.7);
   }
   100% {
     opacity: 1;
-    filter: blur(0) contrast(1);
-    transform: translateX(0);
+    filter: blur(0);
+    transform: translate(0, 0);
     text-shadow: none;
   }
 }
