@@ -1,0 +1,29 @@
+{
+  "commonStyle": "1990s South Korean rural atmosphere, vintage Korean mystery novel illustration, hand-painted editorial illustration, textured paper, muted colors, cinematic composition, subtle film grain, nostalgic and mysterious, atmospheric lighting, authentic Korean countryside, emotionally evocative, landscape composition, no text, no watermark",
+  "images": [
+    {
+      "id": "miryang_bus_stop",
+      "out": "assets/images/miryang_bus_stop.webp",
+      "seed": 199901,
+      "width": 1024,
+      "height": 640,
+      "prompt": "1999 winter night, foggy rural Korean bus stop in Miryang countryside, rusty metal shelter with dim flickering streetlight, empty wet asphalt road disappearing into thick mist, small old Korean convenience kiosk glowing softly in the distance, 1990s South Korean rural atmosphere, vintage Korean mystery novel illustration, hand-painted editorial illustration, textured paper, muted colors, cinematic composition, subtle film grain, nostalgic and mysterious, atmospheric lighting, authentic Korean countryside, emotionally evocative, landscape composition, no text, no watermark"
+    },
+    {
+      "id": "miryang_woman",
+      "out": "assets/images/miryang_woman.webp",
+      "seed": 199902,
+      "width": 1024,
+      "height": 640,
+      "prompt": "A mysterious Korean woman in traditional white sobok hanbok sitting calmly on a weathered wooden bench at a foggy 1990s rural Korean bus stop at night, gentle dignified expression, soft cool moonlight and pale yellow streetlight mist around her, 1990s South Korean rural atmosphere, vintage Korean mystery novel illustration, hand-painted editorial illustration, textured paper, muted colors, cinematic composition, subtle film grain, nostalgic and mysterious, atmospheric lighting, authentic Korean countryside, emotionally evocative, landscape composition, no text, no watermark"
+    },
+    {
+      "id": "miryang_dawn",
+      "out": "assets/images/miryang_dawn.webp",
+      "seed": 199903,
+      "width": 1024,
+      "height": 640,
+      "prompt": "Peaceful winter dawn over a rural Korean riverside road in Miryang, soft golden and pale rose morning light breaking through clearing mist, a single delicate white butterfly fluttering near an empty bus stop bench, distant Korean mountains and bamboo grove, 1990s South Korean rural atmosphere, vintage Korean mystery novel illustration, hand-painted editorial illustration, textured paper, muted colors, cinematic composition, subtle film grain, nostalgic and mysterious, atmospheric lighting, authentic Korean countryside, emotionally evocative, landscape composition, no text, no watermark"
+    }
+  ]
+}
